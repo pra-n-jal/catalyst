@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="5v">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CATALYST — Hardware Show &amp; Tell | Praxis Ventures</title>
+  <meta name="description" content="CATALYST is a Hardware Show &amp; Tell by Praxis Ventures. A live stage for things you built." />
+  <meta property="og:title" content="CATALYST — Hardware Show &amp; Tell" />
+  <meta property="og:description" content="CATALYST is a Hardware Show &amp; Tell by Praxis Ventures. Bring your robot, PCB, or gadget onstage. Free entry." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Persistent Top HUD -->
+  <header class="hud" role="banner">
+    <a class="hud__brand" href="#top" aria-label="CATALYST Home">
+      <span class="hud__brand-main">CATALYST</span>
+      <span class="hud__brand-sub">PRAXIS VENTURES</span>
+    </a>
+
+    <div class="hud__controls">
+      <div class="hud__group" role="group" aria-label="Signal polarity theme">
+        <button type="button" class="hud__btn" data-set-theme="5v" aria-pressed="true">
+          <span class="hud__btn-label">5V/0V</span>
+        </button>
+        <button type="button" class="hud__btn" data-set-theme="01" aria-pressed="false">
+          <span class="hud__btn-label">0/1</span>
+        </button>
+        <button type="button" class="hud__btn" data-set-theme="hilo" aria-pressed="false">
+          <span class="hud__btn-label">HI/LO</span>
+        </button>
+      </div>
+      <button type="button" id="hud-pause" class="hud__btn hud__btn--pause" aria-pressed="false">
+        <span class="hud__btn-label">PAUSE</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-Edge Bit Progress Indicator -->
+  <aside class="bits" aria-hidden="true">
+    <div class="bits__stack" id="bits-stack">
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+    </div>
+    <span class="bits__pct" id="bits-pct">000</span>
+  </aside>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__grid">
+        <div class="hero__lede-wrap">
+          <div class="hero__lede">
+            <div class="hero__status-row">
+              <span class="chip" id="hero-status-chip">
+                <i class="status-dot" aria-hidden="true"></i>
+                <span id="hero-status-text">SIGNAL INCOMING</span>
+              </span>
+              <span class="chip chip--f">FREE ENTRY</span>
+            </div>
+            <p class="hero__sub">A live stage for things you built. No booths, no formal expo tables—step up with your hardware and show how it works.</p>
+
+            <div id="launch-details" class="launch-details" hidden>
+              <div id="launch-date" class="launch-row" hidden></div>
+              <div id="launch-venue" class="launch-row" hidden></div>
+              <a id="launch-reg" class="btn-solid" href="#" hidden>REGISTER TO ATTEND</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__title-wrap">
+          <h1 id="hero-heading" class="hero__title">
+            <span class="hero__box" data-scramble>CATALYST</span>
+            <span class="hero__box hero__box--indent" data-scramble>Show &amp; Tell</span>
+          </h1>
+        </div>
+
+        <div class="hero__foot">
+          <div class="hero__hints">
+            <span class="chip chip--f">CLICK FIELD TO PULSE</span>
+            <span class="chip chip--f">1-BY-1 STAGE DEMOS</span>
+            <span class="chip chip--f" id="hero-partner-chip">CATSTATE FRC #12364</span>
+          </div>
+          <a href="#concept" class="hero__scroll">SCROLL TO EXPLORE ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 CONCEPT -->
+    <section id="concept" class="section statement" aria-labelledby="concept-heading">
+      <div class="section__head">
+        <span class="badge">01</span>
+        <span class="section__label" data-scramble>CONCEPT</span>
+      </div>
+
+      <h2 id="concept-heading" class="statement__lead" data-scramble-words>
+        One builder onstage at a time.
+        <span class="chip">NO BOOTHS</span>
+        <span class="chip chip--f">LIVE STAGE</span>
+        Bring your robot, PCB, or gadget and show what it actually does.
+      </h2>
+
+      <div class="statement__cols">
+        <p class="statement__body">
+          CATALYST strips away the trade-show clutter. Instead of standing behind a table for six hours, makers take the stage one by one for live hardware demos, followed by open hangout time, Q&amp;A, and an afternoon FIRST Robotics Competition outreach session with Catstate (FRC Team #12364).
+        </p>
+
+        <dl class="meta-table">
+          <div class="meta-table__row">
+            <dt>ORGANISER</dt>
+            <dd>PRAXIS VENTURES</dd>
+          </div>
+          <div class="meta-table__row">
+            <dt>DATE</dt>
+            <dd>17 JAN 2027 (SUN)</dd>
+          </div>
+          <div class="meta-table__row">
+            <dt>HOURS</dt>
+            <dd>09:30 – 17:30</dd>
+          </div>
+          <div class="meta-table__row">
+            <dt>ADMISSION</dt>
+            <dd>FREE / ALL AGES</dd>
+          </div>
+          <div class="meta-table__row" id="concept-partner-row">
+            <dt>FRC PARTNER</dt>
+            <dd>CATSTATE #12364</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 02 FORMAT (ONE STAGE, THREE MOMENTS) -->
+    <section id="format" class="section rule" aria-labelledby="format-heading">
+      <div class="section__head">
+        <span class="badge">02</span>
+        <span class="section__label" data-scramble>FORMAT</span>
+      </div>
+
+      <div class="rule__header">
+        <h2 id="format-heading" class="section__title" data-scramble>One stage, three moments.</h2>
+      </div>
+
+      <div class="rule__grid">
+        <div class="rule__steps" role="tablist" aria-label="Event format steps">
+          <button type="button" class="rule__step" role="tab" aria-selected="true" data-step="0" data-active="true">
+            <span class="rule__bar"><span class="rule__bar-fill"></span></span>
+            <div class="rule__step-head">
+              <span class="rule__num">01</span>
+              <h3 class="rule__step-title" data-scramble>Show a Build</h3>
+            </div>
+            <p class="rule__step-copy">
+              One builder onstage at a time. Step up with your hardware, demo how it works live, and walk through what broke along the way.
+            </p>
+          </button>
+
+          <button type="button" class="rule__step" role="tab" aria-selected="false" data-step="1" data-active="false">
+            <span class="rule__bar"><span class="rule__bar-fill"></span></span>
+            <div class="rule__step-head">
+              <span class="rule__num">02</span>
+              <h3 class="rule__step-title" data-scramble>Watch the Demos</h3>
+            </div>
+            <p class="rule__step-copy">
+              Free to attend for students of all ages and local makers. See real builds up close, ask technical questions, and meet fellow builders.
+            </p>
+          </button>
+
+          <button type="button" id="panel-catstate" class="rule__step" role="tab" aria-selected="false" data-step="2" data-active="false">
+            <span class="rule__bar"><span class="rule__bar-fill"></span></span>
+            <div class="rule__step-head">
+              <span class="rule__num">03</span>
+              <h3 class="rule__step-title" data-scramble>Meet Catstate</h3>
+            </div>
+            <p class="rule__step-copy">
+              Afternoon robotics outreach session with FIRST Robotics Competition Team #12364—featuring a live robot demo, mentoring talk, and Q&amp;A.
+            </p>
+          </button>
+        </div>
+
+        <div class="rule__stage">
+          <div class="stage-frame">
+            <div class="stage-frame__bar">
+              <span class="chip" id="stage-verb-chip">01 // SHOW A BUILD</span>
+              <span class="chip chip--f" id="stage-count-chip">01 / 03</span>
+            </div>
+            <canvas id="format-canvas" class="stage-frame__canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 BRING YOUR BUILD (INTERACTIVE BENCH) -->
+    <section id="builds" class="section play" aria-labelledby="builds-heading">
+      <div class="section__head">
+        <span class="badge">03</span>
+        <span class="section__label" data-scramble>BRING YOUR BUILD</span>
+      </div>
+
+      <h2 id="builds-heading" class="section__title" data-scramble>Pick a test point. Probe the field.</h2>
+
+      <div class="play__grid">
+        <div class="play__canvas-col">
+          <div class="stage-frame stage-frame--wide">
+            <div class="stage-frame__bar">
+              <span class="chip" id="bench-tp-chip">TP_01 // ROBOTS</span>
+              <span class="chip chip--f"><i class="status-dot" aria-hidden="true"></i> LIVE</span>
+            </div>
+            <canvas id="bench-canvas" class="stage-frame__canvas" aria-label="Interactive hardware signal matrix"></canvas>
+          </div>
+        </div>
+
+        <div class="play__ctrl-col">
+          <div class="tp-tabs" role="tablist" aria-label="Hardware build categories">
+            <button type="button" class="tp-tab" data-tp="robots" aria-pressed="true">
+              <span class="tp-tab__code">TP_01</span>
+              <span class="tp-tab__name">ROBOTS</span>
+            </button>
+            <button type="button" class="tp-tab" data-tp="pcbs" aria-pressed="false">
+              <span class="tp-tab__code">TP_02</span>
+              <span class="tp-tab__name">PCBs</span>
+            </button>
+            <button type="button" class="tp-tab" data-tp="gadgets" aria-pressed="false">
+              <span class="tp-tab__code">TP_03</span>
+              <span class="tp-tab__name">GADGETS</span>
+            </button>
+          </div>
+
+          <div id="tp-readout-panel" class="tp-readout" aria-live="polite">
+            <article class="tp-spec" data-tp="robots" data-selected="true">
+              <h3 class="tp-spec__title" data-scramble>Autonomous &amp; Teleop Mechanisms</h3>
+              <p class="tp-spec__desc">
+                Line followers, combat bots, rover drivetrains, custom grippers, or sensor-guided arms. Bring the chassis onstage and show how it moves.
+              </p>
+            </article>
+            <article class="tp-spec" data-tp="pcbs" data-selected="false" hidden>
+              <h3 class="tp-spec__title" data-scramble>Custom Circuit Boards &amp; Firmware</h3>
+              <p class="tp-spec__desc">
+                Macro pads, motor controllers, power-distribution boards, or KiCad prototypes. Walk through your schematic choices, layout bugs, and what worked.
+              </p>
+            </article>
+            <article class="tp-spec" data-tp="gadgets" data-selected="false" hidden>
+              <h3 class="tp-spec__title" data-scramble>Connected &amp; Benchtop Hardware</h3>
+              <p class="tp-spec__desc">
+                Wearables, audio synths, e-ink dashboards, smart sensors, or weird weekend contraptions. Half-finished prototypes are welcome too.
+              </p>
+            </article>
+          </div>
+
+          <div class="sliders">
+            <label class="slider-row">
+              <span class="slider-row__meta">
+                <span>GRID DENSITY</span>
+                <output id="out-density">24</output>
+              </span>
+              <input id="ctrl-density" type="range" min="12" max="44" value="24" />
+            </label>
+            <label class="slider-row">
+              <span class="slider-row__meta">
+                <span>CLOCK SPEED</span>
+                <output id="out-speed">50</output>
+              </span>
+              <input id="ctrl-speed" type="range" min="10" max="100" value="50" />
+            </label>
+          </div>
+
+          <div class="play__actions">
+            <button type="button" id="bench-random" class="btn-outline">RANDOM</button>
+            <button type="button" id="bench-save" class="btn-solid">SAVE PNG</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 RUN OF SHOW -->
+    <section id="schedule" class="section schedule" aria-labelledby="schedule-heading">
+      <div class="section__head">
+        <span class="badge">04</span>
+        <span class="section__label" data-scramble>RUN OF SHOW // 17 JAN 2027</span>
+      </div>
+
+      <h2 id="schedule-heading" class="section__title" data-scramble>Full-day sequence.</h2>
+
+      <ol class="schedule-table">
+        <li class="schedule-table__row">
+          <span class="schedule-table__time">09:30 – 10:00</span>
+          <h3 class="schedule-table__title">Doors Open</h3>
+          <p class="schedule-table__desc">Check-in, badges, and settling into the hall.</p>
+          <span class="schedule-table__tag">CHECK-IN</span>
+        </li>
+        <li class="schedule-table__row">
+          <span class="schedule-table__time">10:00 – 10:30</span>
+          <h3 class="schedule-table__title">Opening</h3>
+          <p class="schedule-table__desc">Welcome note from Praxis Ventures and quick rundown of the day.</p>
+          <span class="schedule-table__tag">KEYNOTE</span>
+        </li>
+        <li class="schedule-table__row schedule-table__row--highlight">
+          <span class="schedule-table__time">10:30 – 13:00</span>
+          <h3 class="schedule-table__title">CATALYST Demos</h3>
+          <p class="schedule-table__desc">1-by-1 stage demos. Builders present what they made, followed by casual hangout time.</p>
+          <span class="chip">MAIN STAGE</span>
+        </li>
+        <li class="schedule-table__row">
+          <span class="schedule-table__time">13:00 – 14:00</span>
+          <h3 class="schedule-table__title">Lunch Break</h3>
+          <p class="schedule-table__desc">Refuel and hang out with fellow builders.</p>
+          <span class="schedule-table__tag">BREAK</span>
+        </li>
+        <li class="schedule-table__row schedule-table__row--highlight" id="sched-frc">
+          <span class="schedule-table__time">14:00 – 15:15</span>
+          <h3 class="schedule-table__title">FRC Outreach</h3>
+          <p class="schedule-table__desc">Catstate (FRC Team #12364) demo, mentoring talk, and Q&amp;A.</p>
+          <span class="chip">CATSTATE #12364</span>
+        </li>
+        <li class="schedule-table__row">
+          <span class="schedule-table__time">15:15 – 16:45</span>
+          <h3 class="schedule-table__title">Get-Together</h3>
+          <p class="schedule-table__desc">Hardware Pictionary (Skribbl), tech trivia, and peer vote tally.</p>
+          <span class="schedule-table__tag">SOCIAL</span>
+        </li>
+        <li class="schedule-table__row">
+          <span class="schedule-table__time">16:45 – 17:30</span>
+          <h3 class="schedule-table__title">Closing</h3>
+          <p class="schedule-table__desc">Awards, certificates, and group photo.</p>
+          <span class="schedule-table__tag">AWARDS</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 05 SPONSOR SPACE -->
+    <section id="sponsors" class="section sponsors" aria-labelledby="sponsor-heading">
+      <div class="section__head">
+        <span class="badge">05</span>
+        <span class="section__label" data-scramble>PARTNERS &amp; SPONSORS</span>
+      </div>
+
+      <h2 id="sponsor-heading" class="section__title" data-scramble>Back the builders.</h2>
+
+      <div class="sponsor-grid">
+        <div class="sponsor-cell">
+          <span class="sponsor-cell__slot">SLOT_01</span>
+          <h3 class="sponsor-cell__title">Title Sponsor — Open</h3>
+          <p class="sponsor-cell__copy">Available for hardware, robotics, or developer-tool partners.</p>
+        </div>
+        <div class="sponsor-cell">
+          <span class="sponsor-cell__slot">SLOT_02</span>
+          <h3 class="sponsor-cell__title">Hardware Sponsor — Open</h3>
+          <p class="sponsor-cell__copy">Support prizes, components, or builder kits for stage presenters.</p>
+        </div>
+        <div class="sponsor-cell">
+          <span class="sponsor-cell__slot">SLOT_03</span>
+          <h3 class="sponsor-cell__title">Community Partner — Open</h3>
+          <p class="sponsor-cell__copy">Community &amp; maker-space collaborators welcome.</p>
+        </div>
+      </div>
+
+      <div class="sponsor-cta">
+        <span class="sponsor-cta__text">Interested in supporting builders?</span>
+        <a class="btn-solid" href="mailto:venturespraxis@gmail.com?subject=CATALYST%20Sponsorship">EMAIL PRAXIS VENTURES →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER + MARQUEE -->
+  <footer class="foot">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>CATALYST</span><span class="marquee__stroke">5V/0V</span>
+        <span>HARDWARE SHOW &amp; TELL</span><span class="marquee__stroke">17 JAN 2027</span>
+        <span>PRAXIS VENTURES</span><span class="marquee__stroke">NO BOOTHS</span>
+        <span>CATSTATE FRC #12364</span><span class="marquee__stroke">FREE ENTRY</span>
+        <span>CATALYST</span><span class="marquee__stroke">5V/0V</span>
+        <span>HARDWARE SHOW &amp; TELL</span><span class="marquee__stroke">17 JAN 2027</span>
+        <span>PRAXIS VENTURES</span><span class="marquee__stroke">NO BOOTHS</span>
+        <span>CATSTATE FRC #12364</span><span class="marquee__stroke">FREE ENTRY</span>
+      </div>
+    </div>
+
+    <div class="foot__grid">
+      <div class="foot__tagline">
+        <p><strong>A live stage for things you built.</strong> Everything else is what happens when makers show up.</p>
+        <p class="foot__note">Registration details to follow.</p>
+      </div>
+
+      <dl class="meta-table">
+        <div class="meta-table__row">
+          <dt>ORGANISER</dt>
+          <dd>PRAXIS VENTURES</dd>
+        </div>
+        <div class="meta-table__row">
+          <dt>EMAIL</dt>
+          <dd><a href="mailto:venturespraxis@gmail.com">venturespraxis@gmail.com</a></dd>
+        </div>
+        <div class="meta-table__row">
+          <dt>INSTAGRAM</dt>
+          <dd><a id="praxis-social-link" href="https://www.instagram.com/praxisventures_" target="_blank" rel="noopener">@praxisventures_</a></dd>
+        </div>
+      </dl>
+
+      <div class="foot__action">
+        <a href="#top" class="btn-solid foot__top-btn">START OVER ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
