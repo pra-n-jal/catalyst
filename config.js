@@ -1,15 +1,18 @@
 /**
- * Launch configuration for CATALYST — Praxis Ventures.
+ * Launch configuration for CONVIVAL 2027 — Praxis Ventures.
  */
-window.SHOW_TELL_CONFIG = {
-  eventName: "CATALYST",
-  descriptor: "Hardware Show & Tell",
-  announcementStatus: "announced", // "pending" | "announced"
-  venue: "", // Leave empty until venue is ready to publish
-  date: "17 January 2027 (Sunday)",
-  time: "9:30 AM – 5:30 PM",
-  registrationUrl: "",
-  showPartner: true, // Catstate — FIRST Robotics Competition Team #12364
+window.CONVIVAL_CONFIG = {
+  eventName: "CONVIVAL 2027",
+  descriptor: "Convival Innovation Program",
+  status: "pre-launch", // "pre-launch" | "open" | "waitlist"
+  venue: "", // Leave empty until written venue confirmation is secured
+  region: "Delhi NCR",
+  date: "Sunday, 24 January 2027",
+  shortDate: "24.01.27",
+  time: "10:30 AM – 05:30 PM IST",
+  registrationUrl: "https://luma.com/vtkz9m4q",
+  frcPartnerName: "", // Publish only after written confirmation
   praxisSocialUrl: "https://www.instagram.com/praxisventures_",
   praxisSocialHandle: "@praxisventures_",
+  contactEmail: "venturespraxis@gmail.com",
 };

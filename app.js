@@ -6,60 +6,37 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let isPaused = prefersReduced;
-  let currentTheme = "5v";
-  let palette = { t: "#0000ff", f: "#ffffff" };
+  let currentTheme = "crimson";
+  let palette = { t: "#0a0a0a", f: "#ffffff", accent: "#df1e2e", onAccent: "#ffffff" };
 
   function syncPalette() {
     const cs = getComputedStyle(document.documentElement);
-    palette.t = cs.getPropertyValue("--t").trim() || "#0000ff";
+    palette.t = cs.getPropertyValue("--t").trim() || "#0a0a0a";
     palette.f = cs.getPropertyValue("--f").trim() || "#ffffff";
+    palette.accent = cs.getPropertyValue("--accent").trim() || "#df1e2e";
+    palette.onAccent = cs.getPropertyValue("--on-accent").trim() || "#ffffff";
   }
 
   /* --------------------------------------------------------------------------
      1. LAUNCH CONFIG GATE
      -------------------------------------------------------------------------- */
-  const cfg = window.SHOW_TELL_CONFIG || {
-    announcementStatus: "pending",
-    venue: "",
-    date: "",
-    time: "",
-    registrationUrl: "",
-    showPartner: true,
-    praxisSocialUrl: "",
-  };
-
-  const isAnnounced = cfg.announcementStatus === "announced";
-  const launchBox = document.getElementById("launch-details");
-  const venueEl = document.getElementById("launch-venue");
-  const dateEl = document.getElementById("launch-date");
-  const regEl = document.getElementById("launch-reg");
+  const cfg = window.CONVIVAL_CONFIG || {};
   const statusText = document.getElementById("hero-status-text");
+  const heroVenueLine = document.getElementById("hero-venue-line");
+  const footerVenue = document.getElementById("footer-venue");
+  const regChip = document.getElementById("hero-reg-chip");
 
-  if (isAnnounced && (cfg.venue || cfg.date || cfg.registrationUrl)) {
-    if (cfg.date && dateEl) {
-      dateEl.textContent =
-        "DATE: " + cfg.date + (cfg.time ? " // " + cfg.time : "");
-      dateEl.hidden = false;
-    }
-    if (cfg.venue && venueEl) {
-      venueEl.textContent = "VENUE: " + cfg.venue;
-      venueEl.hidden = false;
-    }
-    if (cfg.registrationUrl && regEl) {
-      regEl.href = cfg.registrationUrl;
-      regEl.hidden = false;
-    }
-    if (launchBox) launchBox.hidden = false;
-    if (statusText) statusText.textContent = "SIGNAL LOCKED // 17 JAN 2027";
+  if (cfg.venue) {
+    const regionUpper = (cfg.region || "DELHI NCR").toUpperCase();
+    const venueUpper = cfg.venue.toUpperCase();
+    if (statusText) statusText.textContent = `${regionUpper} · ${venueUpper}`;
+    if (heroVenueLine) heroVenueLine.textContent = `VENUE: ${venueUpper}`;
+    if (footerVenue) footerVenue.textContent = `${venueUpper} · ${regionUpper}`;
   }
-
-  if (cfg.showPartner === false) {
-    ["panel-catstate", "sched-frc", "concept-partner-row", "hero-partner-chip"].forEach(
-      (id) => {
-        const el = document.getElementById(id);
-        if (el) el.hidden = true;
-      }
-    );
+  if (cfg.status === "open" && regChip) {
+    regChip.textContent = "REGISTRATION OPEN";
+  } else if (cfg.status === "waitlist" && regChip) {
+    regChip.textContent = "WAITLIST OPEN";
   }
 
   const socialLink = document.getElementById("praxis-social-link");
@@ -68,6 +45,12 @@
     if (cfg.praxisSocialHandle) {
       socialLink.textContent = cfg.praxisSocialHandle;
     }
+  }
+
+  if (cfg.registrationUrl) {
+    document.querySelectorAll("[data-reg-link]").forEach((el) => {
+      el.href = cfg.registrationUrl;
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -87,8 +70,7 @@
 
     el._scrambleTimer = setInterval(() => {
       frame += 1;
-      const progress = frame / totalFrames;
-      const revealCount = Math.floor(progress * target.length);
+      const revealCount = Math.floor((frame / totalFrames) * target.length);
       let out = "";
       for (let i = 0; i < target.length; i++) {
         const ch = target[i];
@@ -164,7 +146,7 @@
   updateScrollBits();
 
   /* --------------------------------------------------------------------------
-     4. HERO GENERATIVE HARDWARE FIELD
+     4. HERO PIXEL / GLYPH SIGNAL FIELD
      -------------------------------------------------------------------------- */
   const heroCanvas = document.getElementById("hero-canvas");
   const heroCtx = heroCanvas ? heroCanvas.getContext("2d") : null;
@@ -217,7 +199,7 @@
     const rows = Math.ceil(h / cell);
     const t = time * 0.0012;
 
-    heroCtx.font = `700 ${Math.floor(cell * 0.44)}px "JetBrains Mono", monospace`;
+    heroCtx.font = `700 ${Math.floor(cell * 0.44)}px "IBM Plex Mono", monospace`;
     heroCtx.textAlign = "center";
     heroCtx.textBaseline = "middle";
 
@@ -227,23 +209,22 @@
         const cy = r * cell + cell * 0.5;
 
         const wave = Math.sin(c * 0.28 + t) * Math.cos(r * 0.28 - t * 0.8);
-        const dx = cx - heroMouse.x;
-        const dy = cy - heroMouse.y;
-        const dist = Math.hypot(dx, dy);
+        const dist = Math.hypot(cx - heroMouse.x, cy - heroMouse.y);
 
-        let energized = wave > 0.42;
+        let energized = wave > 0.44;
         if (dist < 130) energized = !energized;
 
         for (let i = 0; i < ripples.length; i++) {
           const rp = ripples[i];
-          const rd = Math.abs(Math.hypot(cx - rp.x, cy - rp.y) - rp.r);
-          if (rd < 36) energized = true;
+          if (Math.abs(Math.hypot(cx - rp.x, cy - rp.y) - rp.r) < 36) {
+            energized = true;
+          }
         }
 
         if (energized) {
-          heroCtx.fillStyle = palette.t;
+          heroCtx.fillStyle = palette.accent;
           heroCtx.fillRect(c * cell + 2, r * cell + 2, cell - 4, cell - 4);
-          heroCtx.fillStyle = palette.f;
+          heroCtx.fillStyle = palette.onAccent;
           const gIdx = (c + r + Math.floor(t * 2)) % heroGlyphs.length;
           heroCtx.fillText(heroGlyphs[Math.abs(gIdx)], cx, cy);
         } else {
@@ -263,17 +244,17 @@
   }
 
   /* --------------------------------------------------------------------------
-     5. FORMAT SECTION (01 / 02 / 03 LIVE STAGE SCHEMATIC)
+     5. 01 FORMAT SECTION (1:1 LIVE STAGE SCHEMATIC)
      -------------------------------------------------------------------------- */
-  const stepButtons = Array.from(document.querySelectorAll(".rule__step:not([hidden])"));
+  const stepButtons = Array.from(document.querySelectorAll(".rule__step"));
   const stageVerbChip = document.getElementById("stage-verb-chip");
   const stageCountChip = document.getElementById("stage-count-chip");
   const formatCanvas = document.getElementById("format-canvas");
   const formatCtx = formatCanvas ? formatCanvas.getContext("2d") : null;
   const STEP_LABELS = [
-    "01 // SHOW A BUILD",
-    "02 // WATCH THE DEMOS",
-    "03 // MEET CATSTATE",
+    "01 // OPEN TABLES",
+    "02 // FRC SESSION",
+    "03 // SPOTLIGHTS",
   ];
   let activeStep = 0;
 
@@ -322,56 +303,30 @@
     const cy = h * 0.52;
 
     formatCtx.strokeStyle = palette.t;
-    formatCtx.fillStyle = palette.t;
+    formatCtx.fillStyle = palette.accent;
     formatCtx.lineWidth = 1.5;
 
     if (activeStep === 0) {
-      // Single builder onstage + radiating bus traces
-      const box = Math.min(w, h) * 0.24;
-      for (let i = 0; i < 6; i++) {
-        const y = cy - box * 0.7 + i * (box * 0.28);
-        formatCtx.beginPath();
-        formatCtx.moveTo(24, y);
-        formatCtx.lineTo(w - 24, y);
-        formatCtx.globalAlpha = 0.25;
-        formatCtx.stroke();
-        formatCtx.globalAlpha = 1;
-
-        const px = ((t * 140 + i * 70) % (w - 48)) + 24;
-        formatCtx.fillRect(px - 6, y - 3, 12, 6);
-      }
-      formatCtx.fillStyle = palette.f;
-      formatCtx.fillRect(cx - box / 2, cy - box / 2, box, box);
-      formatCtx.strokeRect(cx - box / 2, cy - box / 2, box, box);
-      const pulse = (Math.sin(t * 2.5) * 0.5 + 0.5) * 14;
-      formatCtx.strokeRect(
-        cx - box / 2 - pulse,
-        cy - box / 2 - pulse,
-        box + pulse * 2,
-        box + pulse * 2
-      );
-      formatCtx.fillStyle = palette.t;
-      formatCtx.fillRect(cx - 12, cy - 12, 24, 24);
-    } else if (activeStep === 1) {
-      // Audience grid watching synchronized pulses
-      const cols = 8;
-      const rows = 6;
-      const gapX = (w - 80) / (cols - 1);
-      const gapY = (h - 120) / (rows - 1);
+      // 25–35 Open Floor Demo Stations grid
+      const cols = 6;
+      const rows = 5;
+      const gapX = (w - 84) / (cols - 1);
+      const gapY = (h - 130) / (rows - 1);
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const x = 40 + c * gapX;
-          const y = 74 + r * gapY;
-          const active = Math.sin(t * 2.4 - r * 0.6 + c * 0.3) > 0.2;
+          const x = 42 + c * gapX;
+          const y = 76 + r * gapY;
+          const active = Math.sin(t * 2.1 - r * 0.7 + c * 0.5) > 0.25;
           if (active) {
-            formatCtx.fillRect(x - 7, y - 7, 14, 14);
+            formatCtx.fillStyle = palette.accent;
+            formatCtx.fillRect(x - 9, y - 9, 18, 18);
           } else {
-            formatCtx.strokeRect(x - 7, y - 7, 14, 14);
+            formatCtx.strokeRect(x - 9, y - 9, 18, 18);
           }
         }
       }
-    } else {
-      // Catstate FRC #12364 chassis & articulated arm
+    } else if (activeStep === 1) {
+      // Training FRC Robotics Chassis & Articulated Arm
       const baseW = Math.min(w, h) * 0.46;
       const baseY = cy + baseW * 0.22;
       const x0 = cx - baseW * 0.5;
@@ -381,6 +336,7 @@
         formatCtx.beginPath();
         formatCtx.arc(wx, baseY + 32, 16, 0, Math.PI * 2);
         formatCtx.stroke();
+        formatCtx.fillStyle = palette.accent;
         formatCtx.beginPath();
         formatCtx.arc(wx, baseY + 32, 5, 0, Math.PI * 2);
         formatCtx.fill();
@@ -404,13 +360,42 @@
       formatCtx.lineTo(j3x, j3y);
       formatCtx.stroke();
 
-      formatCtx.fillRect(j2x - 5, j2y - 5, 10, 10);
+      formatCtx.fillStyle = palette.accent;
+      formatCtx.fillRect(j2x - 6, j2y - 6, 12, 12);
       formatCtx.strokeRect(j3x - 9, j3y - 9, 18, 18);
+    } else {
+      // 5-Min Spotlight Stage Pulse
+      const box = Math.min(w, h) * 0.24;
+      for (let i = 0; i < 6; i++) {
+        const y = cy - box * 0.7 + i * (box * 0.28);
+        formatCtx.beginPath();
+        formatCtx.moveTo(24, y);
+        formatCtx.lineTo(w - 24, y);
+        formatCtx.globalAlpha = 0.25;
+        formatCtx.stroke();
+        formatCtx.globalAlpha = 1;
+
+        const px = ((t * 140 + i * 70) % (w - 48)) + 24;
+        formatCtx.fillStyle = palette.accent;
+        formatCtx.fillRect(px - 6, y - 3, 12, 6);
+      }
+      formatCtx.fillStyle = palette.f;
+      formatCtx.fillRect(cx - box / 2, cy - box / 2, box, box);
+      formatCtx.strokeRect(cx - box / 2, cy - box / 2, box, box);
+      const pulse = (Math.sin(t * 2.5) * 0.5 + 0.5) * 14;
+      formatCtx.strokeRect(
+        cx - box / 2 - pulse,
+        cy - box / 2 - pulse,
+        box + pulse * 2,
+        box + pulse * 2
+      );
+      formatCtx.fillStyle = palette.accent;
+      formatCtx.fillRect(cx - 12, cy - 12, 24, 24);
     }
   }
 
   /* --------------------------------------------------------------------------
-     6. BRING YOUR BUILD INTERACTIVE BENCH
+     6. 03 QUALIFYING CATEGORIES PIXEL BENCH
      -------------------------------------------------------------------------- */
   const benchCanvas = document.getElementById("bench-canvas");
   const benchCtx = benchCanvas ? benchCanvas.getContext("2d") : null;
@@ -424,13 +409,15 @@
   const randomBtn = document.getElementById("bench-random");
   const saveBtn = document.getElementById("bench-save");
 
-  let activeTp = "robots";
+  let activeTp = "robotics";
   let benchSeed = 1;
 
   const TP_LABELS = {
-    robots: "TP_01 // ROBOTS",
-    pcbs: "TP_02 // PCBs",
-    gadgets: "TP_03 // GADGETS",
+    robotics: "TRK_01 // HARDWARE & ROBOTICS",
+    embedded: "TRK_02 // EMBEDDED & EDGE AI",
+    software: "TRK_03 // SOFTWARE & APPLIED AI",
+    climate: "TRK_04 // CLIMATE & ASSISTIVE",
+    student: "TRK_05 // WILD EXPERIMENTS",
   };
 
   function selectTestPoint(key) {
@@ -446,7 +433,7 @@
       spec.setAttribute("data-selected", match ? "true" : "false");
       spec.hidden = !match;
     });
-    if (benchChip) benchChip.textContent = TP_LABELS[key] || TP_LABELS.robots;
+    if (benchChip) benchChip.textContent = TP_LABELS[key] || TP_LABELS.robotics;
   }
 
   tpTabs.forEach((btn) => {
@@ -469,7 +456,7 @@
 
   if (randomBtn) {
     randomBtn.addEventListener("click", () => {
-      const keys = ["robots", "pcbs", "gadgets"];
+      const keys = Object.keys(TP_LABELS);
       selectTestPoint(keys[Math.floor(Math.random() * keys.length)]);
       if (densityInput && outDensity) {
         const d = Math.floor(14 + Math.random() * 26);
@@ -488,7 +475,7 @@
   if (saveBtn && benchCanvas) {
     saveBtn.addEventListener("click", () => {
       const link = document.createElement("a");
-      link.download = `catalyst-${activeTp}.png`;
+      link.download = `convival-2027-${activeTp}.png`;
       link.href = benchCanvas.toDataURL("image/png");
       link.click();
     });
@@ -510,12 +497,11 @@
     benchCtx.strokeStyle = palette.t;
     benchCtx.lineWidth = 1.5;
 
-    if (activeTp === "robots") {
-      // Autonomous vector field chevrons
-      benchCtx.font = `700 ${Math.max(10, Math.floor(cell * 0.55))}px "JetBrains Mono", monospace`;
+    if (activeTp === "robotics" || activeTp === "student") {
+      benchCtx.font = `700 ${Math.max(10, Math.floor(cell * 0.55))}px "IBM Plex Mono", monospace`;
       benchCtx.textAlign = "center";
       benchCtx.textBaseline = "middle";
-      const dirs = [">", "v", "<", "^"];
+      const dirs = activeTp === "robotics" ? [">", "v", "<", "^"] : ["+", "-", "0", "1"];
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const v = Math.sin(c * 0.35 + t) + Math.cos(r * 0.35 - t);
@@ -523,17 +509,17 @@
           const x = c * cell + cell * 0.5;
           const y = r * cell + cell * 0.5;
           if (v > 0.65) {
+            benchCtx.fillStyle = palette.accent;
             benchCtx.fillRect(c * cell + 1, r * cell + 1, cell - 2, cell - 2);
-            benchCtx.fillStyle = palette.f;
+            benchCtx.fillStyle = palette.onAccent;
             benchCtx.fillText(dirs[idx], x, y);
-            benchCtx.fillStyle = palette.t;
           } else {
+            benchCtx.fillStyle = palette.t;
             benchCtx.fillText(dirs[idx], x, y);
           }
         }
       }
-    } else if (activeTp === "pcbs") {
-      // Orthogonal PCB trace matrix + vias
+    } else if (activeTp === "embedded") {
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const x = c * cell;
@@ -541,7 +527,8 @@
           const hash = Math.sin(c * 12.9898 + r * 78.233 + benchSeed) * 43758.5453;
           const frac = hash - Math.floor(hash);
           const pulse = Math.sin(t * 2 + c * 0.4 + r * 0.2) > 0.45;
-          benchCtx.globalAlpha = pulse ? 1 : 0.28;
+          benchCtx.strokeStyle = pulse ? palette.accent : palette.t;
+          benchCtx.globalAlpha = pulse ? 1 : 0.26;
           benchCtx.beginPath();
           if (frac > 0.5) {
             benchCtx.moveTo(x, y + cell * 0.5);
@@ -554,19 +541,16 @@
           }
           benchCtx.stroke();
           if (pulse && frac > 0.72) {
-            benchCtx.fillRect(
-              x + cell * 0.5 - 3,
-              y + cell * 0.5 - 3,
-              6,
-              6
-            );
+            benchCtx.fillStyle = palette.accent;
+            benchCtx.fillRect(x + cell * 0.5 - 3, y + cell * 0.5 - 3, 6, 6);
           }
         }
       }
       benchCtx.globalAlpha = 1;
     } else {
-      // Dual-channel digital oscilloscope & logic bars
+      // Waveform + binary bar matrix for Software / Climate
       const midY = h * 0.52;
+      benchCtx.strokeStyle = palette.accent;
       benchCtx.beginPath();
       for (let x = 0; x <= w; x += 4) {
         const y =
@@ -582,13 +566,18 @@
       for (let c = 0; c < cols; c++) {
         const high = Math.sin(c * 0.55 + t * 3) > 0;
         const barH = high ? h * 0.14 : h * 0.04;
+        benchCtx.fillStyle = high ? palette.accent : palette.t;
         benchCtx.fillRect(c * cell + 2, h - barH - 12, cell - 4, barH);
       }
     }
   }
 
   /* --------------------------------------------------------------------------
-     7. MAIN ANIMATION LOOP
+     7. REGISTRATION LINK SYNC (HANDLED VIA CONFIG GATE)
+     -------------------------------------------------------------------------- */
+
+  /* --------------------------------------------------------------------------
+     8. MAIN ANIMATION LOOP
      -------------------------------------------------------------------------- */
   let lastTime = 0;
   function tick(now) {
