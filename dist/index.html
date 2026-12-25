@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="crimson">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONVIVAL 2027 — Convival Innovation Program | Delhi NCR · Praxis Ventures</title>
+  <meta name="description" content="CONVIVAL 2027 — Making innovation accessible to all. A Sunday gathering in Delhi NCR for pre-revenue ideas, CAD prototypes, and live builds. Free registration." />
+  <meta property="og:title" content="CONVIVAL 2027 — Convival Innovation Program" />
+  <meta property="og:description" content="Making innovation accessible to all. Sunday, 24 January 2027 · Delhi NCR. Bring a pre-revenue idea, CAD prototype, or live build—free registration." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Persistent Top Coordinate HUD -->
+  <header class="hud" role="banner">
+    <a class="hud__brand" href="#top" aria-label="CONVIVAL 2027 Home">
+      <img class="hud__logo" src="assets/convival_logo.png" alt="Convival logo" width="26" height="26" />
+      <span class="hud__brand-main">CONVIVAL</span>
+      <span class="hud__brand-sub">24.01.27 // DELHI NCR</span>
+    </a>
+
+    <div class="hud__controls">
+      <div class="hud__group" role="group" aria-label="Signal polarity theme">
+        <button type="button" class="hud__btn" data-set-theme="crimson" aria-pressed="true">
+          <span class="hud__btn-label">CRIMSON</span>
+        </button>
+        <button type="button" class="hud__btn" data-set-theme="01" aria-pressed="false">
+          <span class="hud__btn-label">0/1</span>
+        </button>
+        <button type="button" class="hud__btn" data-set-theme="hilo" aria-pressed="false">
+          <span class="hud__btn-label">HI/LO</span>
+        </button>
+      </div>
+      <button type="button" id="hud-pause" class="hud__btn hud__btn--pause" aria-pressed="false">
+        <span class="hud__btn-label">PAUSE</span>
+      </button>
+      <a href="#register" class="btn-solid hud__cta">REGISTER FREE →</a>
+    </div>
+  </header>
+
+  <!-- Right-Edge Bit Progress Indicator -->
+  <aside class="bits" aria-hidden="true">
+    <div class="bits__stack" id="bits-stack">
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+      <span class="bits__cell"></span>
+    </div>
+    <span class="bits__pct" id="bits-pct">000</span>
+  </aside>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__grid">
+        <div class="hero__lede-wrap">
+          <div class="hero__lede">
+            <div class="hero__status-row">
+              <span class="chip chip--accent" id="hero-status-chip">
+                <i class="status-dot" aria-hidden="true"></i>
+                <span id="hero-status-text">DELHI NCR · VENUE TO BE DECLARED</span>
+              </span>
+              <span class="chip chip--f" id="hero-reg-chip">PRE-REGISTRATION OPEN</span>
+            </div>
+            <p class="hero__sub">
+              In London and the Bay Area, you can walk into a Sunday room and meet someone tuning a robot, spinning a CAD model on a laptop, or pitching a pre-revenue idea to find a co-founder. <strong>Delhi NCR already has those minds—we’re building the room.</strong>
+            </p>
+            <div class="hero__meta-line">
+              <span>SUN, 24 JAN 2027</span>
+              <span>10:30 AM – 05:30 PM IST</span>
+              <span id="hero-venue-line">VENUE: TO BE DECLARED (DELHI NCR)</span>
+            </div>
+            <div class="hero__actions">
+              <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-solid" data-reg-link="exhibitor">EXHIBITOR REG →</a>
+              <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-outline" data-reg-link="visitor">VISITOR REG →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__title-wrap">
+          <h1 id="hero-heading" class="hero__title">
+            <span class="hero__box" data-scramble>CONVIVAL</span>
+            <span class="hero__box hero__box--indent" data-scramble>2027</span>
+          </h1>
+          <p class="hero__subbar">CONVIVAL INNOVATION PROGRAM // MAKING INNOVATION ACCESSIBLE TO ALL</p>
+        </div>
+
+        <div class="hero__foot">
+          <div class="hero__hints">
+            <span class="chip chip--f">CLICK FIELD TO PULSE</span>
+            <span class="chip chip--f">PRAXIS VENTURES</span>
+            <span class="chip chip--f">TRAINING FRC SESSION</span>
+          </div>
+          <a href="#stats" class="hero__scroll">SCROLL TO EXPLORE ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-CELL BRICK STAT STRIP -->
+    <section id="stats" class="brick-strip" aria-label="At a glance">
+      <div class="brick-cell brick-cell--accent">
+        <span class="brick-cell__num">3 STAGES</span>
+        <span class="brick-cell__label">IDEAS · CAD · LIVE BUILDS</span>
+      </div>
+      <div class="brick-cell">
+        <span class="brick-cell__num">25–35</span>
+        <span class="brick-cell__label">IDEA, CAD &amp; BUILD TABLES</span>
+      </div>
+      <div class="brick-cell brick-cell--accent">
+        <span class="brick-cell__num">5 MIN</span>
+        <span class="brick-cell__label">SPOTLIGHT TURNS ON THE MIC</span>
+      </div>
+      <div class="brick-cell">
+        <span class="brick-cell__num">FREE</span>
+        <span class="brick-cell__label">₹0 REGISTRATION FOR ALL</span>
+      </div>
+    </section>
+
+    <!-- 01 THE CULTURE -->
+    <section id="ideology" class="section rule" aria-labelledby="ideology-heading">
+      <div class="section__head">
+        <span class="badge">01</span>
+        <span class="section__label" data-scramble>THE CULTURE</span>
+      </div>
+
+      <h2 id="ideology-heading" class="statement__lead" data-scramble-words>
+        One room.
+        <span class="chip chip--accent">ZERO CORPORATE BOOTHS</span>
+        <span class="chip chip--f">ALL STAGES WELCOME</span>
+        No keynote marathons—just open tables, live work, and sharp people.
+      </h2>
+
+      <div class="rule__grid">
+        <div class="rule__steps" role="tablist" aria-label="How the room works">
+          <button type="button" class="rule__step" role="tab" aria-selected="true" data-step="0" data-active="true">
+            <span class="rule__bar"><span class="rule__bar-fill"></span></span>
+            <div class="rule__step-head">
+              <span class="rule__num">01</span>
+              <h3 class="rule__step-title" data-scramble>Open Tables, Not Trade Booths</h3>
+            </div>
+            <p class="rule__step-copy">
+              No printed banners or rehearsed sales pitches. Someone debugging firmware sits beside someone showing an unbuilt CAD assembly or looking for a co-founder on a pre-revenue idea.
+            </p>
+          </button>
+
+          <button type="button" class="rule__step" role="tab" aria-selected="false" data-step="1" data-active="false">
+            <span class="rule__bar"><span class="rule__bar-fill"></span></span>
+            <div class="rule__step-head">
+              <span class="rule__num">02</span>
+              <h3 class="rule__step-title" data-scramble>Inside an Active FRC Team</h3>
+            </div>
+            <p class="rule__step-copy">
+              January is peak robotics build season. An active FIRST Robotics Competition team joins for a 70-minute live session—walking through how an industrial robot moves from CAD to working metal under a clock.
+            </p>
+          </button>
+
+          <button type="button" class="rule__step" role="tab" aria-selected="false" data-step="2" data-active="false">
+            <span class="rule__bar"><span class="rule__bar-fill"></span></span>
+            <div class="rule__step-head">
+              <span class="rule__num">03</span>
+              <h3 class="rule__step-title" data-scramble>Five-Minute Spotlights</h3>
+            </div>
+            <p class="rule__step-copy">
+              Eight to ten creators take the main mic for five tight minutes: run a live build, spin a CAD design on the screen, or pitch a raw concept to find the engineers who can help build it.
+            </p>
+          </button>
+        </div>
+
+        <div class="rule__stage">
+          <div class="stage-frame">
+            <div class="stage-frame__bar">
+              <span class="chip chip--accent" id="stage-verb-chip">01 // OPEN TABLES</span>
+              <span class="chip chip--f" id="stage-count-chip">01 / 03</span>
+            </div>
+            <canvas id="format-canvas" class="stage-frame__canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 THREE STAGES COLLIDE -->
+    <section id="audience" class="section audience" aria-labelledby="audience-heading">
+      <div class="section__head">
+        <span class="badge">02</span>
+        <span class="section__label" data-scramble>THREE STAGES COLLIDE</span>
+      </div>
+
+      <h2 id="audience-heading" class="section__title" data-scramble>Bring it wherever it lives.</h2>
+
+      <div class="audience-grid">
+        <article class="audience-cell">
+          <span class="audience-cell__code">STAGE 01 // ZERO HARDWARE YET</span>
+          <h3 class="audience-cell__title">Just an Idea</h3>
+          <p class="audience-cell__copy">
+            Got a weird problem in your head and nobody to build it with? Grab a table, sketch it out, and find your co-builder.
+          </p>
+        </article>
+        <article class="audience-cell">
+          <span class="audience-cell__code">STAGE 02 // ON YOUR LAPTOP</span>
+          <h3 class="audience-cell__title">Still in CAD</h3>
+          <p class="audience-cell__copy">
+            Your drone, mech, or PCB only lives in Fusion, SolidWorks, or KiCad right now. Bring the laptop, spin the model, and talk shop.
+          </p>
+        </article>
+        <article class="audience-cell">
+          <span class="audience-cell__code">STAGE 03 // ON THE TABLE</span>
+          <h3 class="audience-cell__title">Hardware &amp; Code</h3>
+          <p class="audience-cell__copy">
+            Soldered boards, half-wired bots, or shipped software. Drag it straight off your bedroom desk or lab bench and plug it in.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 WHAT PEOPLE BUILD -->
+    <section id="qualifies" class="section play" aria-labelledby="qualifies-heading">
+      <div class="section__head">
+        <span class="badge">03</span>
+        <span class="section__label" data-scramble>WHAT PEOPLE BUILD</span>
+      </div>
+
+      <h2 id="qualifies-heading" class="section__title" data-scramble>Five tracks. Zero gatekeeping.</h2>
+
+      <div class="play__grid">
+        <div class="play__canvas-col">
+          <div class="stage-frame stage-frame--wide">
+            <div class="stage-frame__bar">
+              <span class="chip chip--accent" id="bench-tp-chip">TRK_01 // HARDWARE &amp; ROBOTICS</span>
+              <span class="chip chip--f"><i class="status-dot" aria-hidden="true"></i> LIVE</span>
+            </div>
+            <canvas id="bench-canvas" class="stage-frame__canvas" aria-label="Interactive pixel matrix"></canvas>
+          </div>
+        </div>
+
+        <div class="play__ctrl-col">
+          <div class="tp-tabs tp-tabs--five" role="tablist" aria-label="Build tracks">
+            <button type="button" class="tp-tab" data-tp="robotics" aria-pressed="true">
+              <span class="tp-tab__code">01</span>
+              <span class="tp-tab__name">ROBOTICS</span>
+            </button>
+            <button type="button" class="tp-tab" data-tp="embedded" aria-pressed="false">
+              <span class="tp-tab__code">02</span>
+              <span class="tp-tab__name">EMBEDDED</span>
+            </button>
+            <button type="button" class="tp-tab" data-tp="software" aria-pressed="false">
+              <span class="tp-tab__code">03</span>
+              <span class="tp-tab__name">SOFTWARE</span>
+            </button>
+            <button type="button" class="tp-tab" data-tp="climate" aria-pressed="false">
+              <span class="tp-tab__code">04</span>
+              <span class="tp-tab__name">CLIMATE</span>
+            </button>
+            <button type="button" class="tp-tab" data-tp="student" aria-pressed="false">
+              <span class="tp-tab__code">05</span>
+              <span class="tp-tab__name">WILD</span>
+            </button>
+          </div>
+
+          <div id="tp-readout-panel" class="tp-readout" aria-live="polite">
+            <article class="tp-spec" data-tp="robotics" data-selected="true">
+              <h3 class="tp-spec__title" data-scramble>Hardware &amp; Robotics</h3>
+              <p class="tp-spec__desc">
+                Robots, actuators, rovers, and custom mechanisms—whether they’re rolling across the floor or rotating inside CAD.
+              </p>
+            </article>
+            <article class="tp-spec" data-tp="embedded" data-selected="false" hidden>
+              <h3 class="tp-spec__title" data-scramble>Embedded, IoT &amp; Edge AI</h3>
+              <p class="tp-spec__desc">
+                Custom PCBs, schematics, microcontroller rigs, wearables, and on-device inference prototypes.
+              </p>
+            </article>
+            <article class="tp-spec" data-tp="software" data-selected="false" hidden>
+              <h3 class="tp-spec__title" data-scramble>Software &amp; Applied AI</h3>
+              <p class="tp-spec__desc">
+                Working apps, AI tools, developer utilities, and bold pre-revenue software concepts looking for early users or co-builders.
+              </p>
+            </article>
+            <article class="tp-spec" data-tp="climate" data-selected="false" hidden>
+              <h3 class="tp-spec__title" data-scramble>Climate, Energy &amp; Assistive</h3>
+              <p class="tp-spec__desc">
+                Environmental monitors, low-power hardware, accessibility aids, and practical civic engineering ideas.
+              </p>
+            </article>
+            <article class="tp-spec" data-tp="student" data-selected="false" hidden>
+              <h3 class="tp-spec__title" data-scramble>Wild Experiments</h3>
+              <p class="tp-spec__desc">
+                Multidisciplinary builds, DIY lab gear, hardware-software hybrids, and school or indie experiments that don’t fit a neat box.
+              </p>
+            </article>
+          </div>
+
+          <div class="sliders">
+            <label class="slider-row">
+              <span class="slider-row__meta">
+                <span>GRID DENSITY</span>
+                <output id="out-density">24</output>
+              </span>
+              <input id="ctrl-density" type="range" min="12" max="44" value="24" />
+            </label>
+            <label class="slider-row">
+              <span class="slider-row__meta">
+                <span>CLOCK SPEED</span>
+                <output id="out-speed">50</output>
+              </span>
+              <input id="ctrl-speed" type="range" min="10" max="100" value="50" />
+            </label>
+          </div>
+
+          <div class="play__actions">
+            <button type="button" id="bench-random" class="btn-outline">RANDOM</button>
+            <button type="button" id="bench-save" class="btn-solid">SAVE PNG</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ground Rules -->
+      <div class="gates-grid" aria-label="Ground rules">
+        <div class="gate-cell">
+          <span class="gate-cell__code">GROUND RULE 01 // CONCRETE WORK</span>
+          <h3 class="gate-cell__title">Give People Something to React To</h3>
+          <p class="gate-cell__copy">
+            You don’t need revenue, manufactured hardware, or a full team. Just bring something tangible—a working build, a CAD assembly on screen, a repo, or a sharp 1-page concept looking for collaborators.
+          </p>
+        </div>
+        <div class="gate-cell">
+          <span class="gate-cell__code">GROUND RULE 02 // FLOOR SAFETY</span>
+          <h3 class="gate-cell__title">Keep Physical Hardware Safe</h3>
+          <p class="gate-cell__copy">
+            Bringing live electronics? Stick to battery power or <code>5V / 12V / 24V</code>, keep LiPo packs in fire-safe bags when idle, and skip exposed AC mains or unapproved indoor flight.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 HOW SUNDAY FLOWS -->
+    <section id="schedule" class="section schedule" aria-labelledby="schedule-heading">
+      <div class="section__head">
+        <span class="badge">04</span>
+        <span class="section__label" data-scramble>HOW SUNDAY FLOWS // 24 JAN 2027</span>
+      </div>
+
+      <h2 id="schedule-heading" class="section__title" data-scramble>10:30 AM – 05:30 PM IST.</h2>
+
+      <ol class="schedule-table">
+        <li class="schedule-table__row">
+          <span class="schedule-table__time">09:30 – 10:30</span>
+          <h3 class="schedule-table__title">Doors Open for Creators</h3>
+          <p class="schedule-table__desc">Grab your table, plug in your laptop or prototype, and get settled before the crowd walks in.</p>
+          <span class="schedule-table__tag">SETUP</span>
+        </li>
+        <li class="schedule-table__row">
+          <span class="schedule-table__time">10:30 – 10:50</span>
+          <h3 class="schedule-table__title">Quick Welcome</h3>
+          <p class="schedule-table__desc">A short ten-minute intro to how the room works—then we immediately hand the floor over to builders.</p>
+          <span class="schedule-table__tag">20 MIN</span>
+        </li>
+        <li class="schedule-table__row schedule-table__row--highlight">
+          <span class="schedule-table__time">10:50 – 12:50</span>
+          <h3 class="schedule-table__title">Open Floor (Morning)</h3>
+          <p class="schedule-table__desc">All tables live. Wander around, test hardware, inspect CAD assemblies, and meet solo innovators looking for teammates.</p>
+          <span class="chip chip--accent">120 MIN // FLOOR</span>
+        </li>
+        <li class="schedule-table__row">
+          <span class="schedule-table__time">12:50 – 13:50</span>
+          <h3 class="schedule-table__title">Lunch &amp; Hallway Conversations</h3>
+          <p class="schedule-table__desc">Grab food, swap contacts, and keep conversations going at your own pace.</p>
+          <span class="schedule-table__tag">60 MIN</span>
+        </li>
+        <li class="schedule-table__row schedule-table__row--highlight">
+          <span class="schedule-table__time">13:50 – 15:00</span>
+          <h3 class="schedule-table__title">Inside an Active FRC Team</h3>
+          <p class="schedule-table__desc">70-minute live session with a training FIRST Robotics Competition team: CAD-to-metal workflow, robot demo, and Q&amp;A.</p>
+          <span class="chip chip--accent">70 MIN // USP</span>
+        </li>
+        <li class="schedule-table__row schedule-table__row--highlight">
+          <span class="schedule-table__time">15:00 – 16:00</span>
+          <h3 class="schedule-table__title">Five-Minute Spotlights</h3>
+          <p class="schedule-table__desc">Rapid-fire turns on the main screen and mic—live demos, CAD walkthroughs, and pre-revenue pitches to find co-builders.</p>
+          <span class="chip">60 MIN // MIC</span>
+        </li>
+        <li class="schedule-table__row">
+          <span class="schedule-table__time">16:00 – 16:50</span>
+          <h3 class="schedule-table__title">Open Floor &amp; Team Matching</h3>
+          <p class="schedule-table__desc">Afternoon showcase wave for late arrivals, deeper technical feedback, and crowd-favourite voting.</p>
+          <span class="schedule-table__tag">50 MIN</span>
+        </li>
+        <li class="schedule-table__row">
+          <span class="schedule-table__time">16:50 – 17:30</span>
+          <h3 class="schedule-table__title">Shoutouts, Photo &amp; Pack-Up</h3>
+          <p class="schedule-table__desc">Community shoutouts across working builds, CAD, and boldest pre-revenue ideas, group photo, and close.</p>
+          <span class="schedule-table__tag">40 MIN</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 05 REGISTRATION -->
+    <section id="register" class="section register" aria-labelledby="register-heading">
+      <div class="section__head">
+        <span class="badge">05</span>
+        <span class="section__label" data-scramble>REGISTRATION // FREE ENTRY</span>
+      </div>
+
+      <h2 id="register-heading" class="section__title" data-scramble>Claim your spot.</h2>
+
+      <div class="reg-luma">
+        <p class="reg-luma__copy">
+          Two free registration tracks—register as an Exhibitor if you’re bringing an idea, CAD model, or live build, or as a Visitor to explore the floor and meet builders across Delhi NCR.
+        </p>
+        <div class="reg-luma__foot">
+          <div class="reg-luma__actions">
+            <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-solid" data-reg-link="exhibitor">EXHIBITOR REGISTRATION (FREE) →</a>
+            <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-outline" data-reg-link="visitor">VISITOR REGISTRATION (FREE) →</a>
+          </div>
+          <span class="reg-luma__meta">SUN, 24 JAN 2027 · 10:30 AM – 05:30 PM IST · DELHI NCR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 SPONSORS & FAQ -->
+    <section id="partners" class="section sponsors" aria-labelledby="partners-heading">
+      <div class="section__head">
+        <span class="badge">06</span>
+        <span class="section__label" data-scramble>SPONSORS // FAQ</span>
+      </div>
+
+      <h2 id="partners-heading" class="section__title" data-scramble>Sponsors &amp; Partners.</h2>
+
+      <div class="sponsor-grid" aria-label="Sponsor showcase slots">
+        <div class="sponsor-cell">
+          <span class="sponsor-cell__slot">SPONSOR 01 // TITLE PARTNER</span>
+          <h3 class="sponsor-cell__title">Slot Available</h3>
+          <p class="sponsor-cell__copy">Headline partner space — brand lockup, stage mention, and showcase floor presence.</p>
+        </div>
+        <div class="sponsor-cell">
+          <span class="sponsor-cell__slot">SPONSOR 02 // HARDWARE &amp; TOOLS</span>
+          <h3 class="sponsor-cell__title">Slot Available</h3>
+          <p class="sponsor-cell__copy">Hands-on demo table for kits, PCB/prototyping tools, or engineering platforms.</p>
+        </div>
+        <div class="sponsor-cell">
+          <span class="sponsor-cell__slot">SPONSOR 03 // COMMUNITY PARTNER</span>
+          <h3 class="sponsor-cell__title">Slot Available</h3>
+          <p class="sponsor-cell__copy">Supports student builders, spotlight awards, and free registration across Delhi NCR.</p>
+        </div>
+      </div>
+
+      <div class="faq-list" aria-label="Frequently Asked Questions">
+        <details class="faq-item">
+          <summary>Do I need finished physical hardware to get a table?</summary>
+          <p>No. You can bring a working hardware or software build, a mechanism or PCB that currently works only in CAD/simulation, or a pre-revenue idea looking for co-builders and honest technical feedback.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is it actually free to attend and show work?</summary>
+          <p>Yes—₹0 for everyone. Neither visitors nor creators pay for tables or entry. Partners and Praxis Ventures cover the room so cost never keeps a student or solo builder out.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can school students come or present?</summary>
+          <p>Yes. School builders (~13–18) are welcome to both attend and present work; we’ll just ask for a quick parent or guardian consent note before the event.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What safety rules apply if I bring physical hardware?</summary>
+          <p>Keep builds low-voltage (battery-powered or 5V/12V/24V adapters), store idle LiPo batteries in fire-safe bags, and skip exposed AC mains or indoor drone flight.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When will the exact venue and guest FRC team be declared?</summary>
+          <p>Venue and guest robotics partner details will be declared here as soon as final confirmations are locked. Pre-registered builders and attendees get the location update first.</p>
+        </details>
+      </div>
+
+      <div class="sponsor-cta">
+        <span class="sponsor-cta__text">Interested in sponsoring Convival 2027?</span>
+        <a class="btn-solid" href="mailto:venturespraxis@gmail.com?subject=CONVIVAL%202027%20Sponsorship">SPONSOR THE EVENT →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER + MARQUEE -->
+  <footer class="foot">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>CONVIVAL 2027</span><span class="marquee__stroke">DELHI NCR</span>
+        <span>IDEAS · CAD · BUILDS</span><span class="marquee__stroke">24 JAN 2027</span>
+        <span>FREE ENTRY</span>
+      </div>
+    </div>
+
+    <div class="foot__grid">
+      <div class="foot__tagline">
+        <div class="foot__logo">
+          <img src="assets/convival_logo.png" alt="Convival logo" width="28" height="28" />
+          <span>CONVIVAL 2027</span>
+        </div>
+        <p><strong>Making innovation accessible to all.</strong> Ideas, CAD, and live builds—building the room Delhi NCR’s creators have been missing.</p>
+        <p class="foot__note">Venue &amp; guest FRC team to be declared shortly.</p>
+      </div>
+
+      <dl class="meta-table">
+        <div class="meta-table__row">
+          <dt>ORGANISER</dt>
+          <dd>PRAXIS VENTURES</dd>
+        </div>
+        <div class="meta-table__row">
+          <dt>VENUE</dt>
+          <dd id="footer-venue">TO BE DECLARED · DELHI NCR</dd>
+        </div>
+        <div class="meta-table__row">
+          <dt>EMAIL</dt>
+          <dd><a href="mailto:venturespraxis@gmail.com">venturespraxis@gmail.com</a></dd>
+        </div>
+        <div class="meta-table__row">
+          <dt>INSTAGRAM</dt>
+          <dd><a id="praxis-social-link" href="https://www.instagram.com/praxisventures_" target="_blank" rel="noopener">@praxisventures_</a></dd>
+        </div>
+      </dl>
+
+      <div class="foot__action">
+        <a href="#top" class="btn-solid foot__top-btn">START OVER ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

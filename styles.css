@@ -157,18 +157,12 @@ button {
   background: var(--f);
 }
 
-.hud__mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  background: #000000;
-  color: #ff3b4a;
-  font-family: var(--f-display);
-  font-weight: 900;
-  font-size: 15px;
-  line-height: 1;
+.hud__logo {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .hud__brand-main {
@@ -483,7 +477,7 @@ button {
 
 .hero__actions {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
@@ -1042,6 +1036,12 @@ button {
   gap: 16px 24px;
 }
 
+.reg-luma__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .reg-luma__meta {
   font-family: var(--f-mono);
   font-size: 12px;
@@ -1284,16 +1284,19 @@ button {
 .marquee {
   overflow: hidden;
   border-bottom: 2px solid var(--t);
-  padding: 12px var(--pad);
+  padding: 14px clamp(48px, 4.5vw, 72px) 14px var(--pad);
   user-select: none;
 }
 
 .marquee__track {
   display: flex;
-  width: max-content;
-  gap: 28px;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 20px;
   font-family: var(--f-mono);
-  font-size: clamp(1.2rem, 2.6vw, 2rem);
+  font-size: clamp(0.95rem, 1.45vw, 1.35rem);
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -1309,6 +1312,28 @@ button {
   grid-template-columns: 1.2fr 1.2fr auto;
   gap: clamp(24px, 4vw, 56px);
   align-items: start;
+}
+
+.foot__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid var(--t);
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.foot__logo img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 
 .foot__tagline p {

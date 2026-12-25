@@ -11,6 +11,8 @@ window.CONVIVAL_CONFIG = {
   shortDate: "24.01.27",
   time: "10:30 AM – 05:30 PM IST",
   registrationUrl: "https://luma.com/vtkz9m4q",
+  exhibitorRegistrationUrl: "https://luma.com/vtkz9m4q",
+  visitorRegistrationUrl: "https://luma.com/vtkz9m4q",
   frcPartnerName: "", // Publish only after written confirmation
   praxisSocialUrl: "https://www.instagram.com/praxisventures_",
   praxisSocialHandle: "@praxisventures_",

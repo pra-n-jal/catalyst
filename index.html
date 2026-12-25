@@ -20,7 +20,7 @@
   <!-- Persistent Top Coordinate HUD -->
   <header class="hud" role="banner">
     <a class="hud__brand" href="#top" aria-label="CONVIVAL 2027 Home">
-      <span class="hud__mark" aria-hidden="true">C</span>
+      <img class="hud__logo" src="assets/convival_logo.png" alt="Convival logo" width="26" height="26" />
       <span class="hud__brand-main">CONVIVAL</span>
       <span class="hud__brand-sub">24.01.27 // DELHI NCR</span>
     </a>
@@ -40,7 +40,7 @@
       <button type="button" id="hud-pause" class="hud__btn hud__btn--pause" aria-pressed="false">
         <span class="hud__btn-label">PAUSE</span>
       </button>
-      <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-solid hud__cta" data-reg-link>REGISTER FREE →</a>
+      <a href="#register" class="btn-solid hud__cta">REGISTER FREE →</a>
     </div>
   </header>
 
@@ -84,7 +84,8 @@
               <span id="hero-venue-line">VENUE: TO BE DECLARED (DELHI NCR)</span>
             </div>
             <div class="hero__actions">
-              <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-solid" data-reg-link>CLAIM YOUR SPOT (FREE) →</a>
+              <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-solid" data-reg-link="exhibitor">EXHIBITOR REG →</a>
+              <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-outline" data-reg-link="visitor">VISITOR REG →</a>
             </div>
           </div>
         </div>
@@ -201,24 +202,24 @@
 
       <div class="audience-grid">
         <article class="audience-cell">
-          <span class="audience-cell__code">STAGE 01 // PRE-REVENUE &amp; SOLO</span>
-          <h3 class="audience-cell__title">The Raw Idea</h3>
+          <span class="audience-cell__code">STAGE 01 // ZERO HARDWARE YET</span>
+          <h3 class="audience-cell__title">Just an Idea</h3>
           <p class="audience-cell__copy">
-            You’ve spotted a real problem and mapped an approach—you just haven’t met your co-builder or hardware partner yet. Put it on a table and find your people.
+            Got a weird problem in your head and nobody to build it with? Grab a table, sketch it out, and find your co-builder.
           </p>
         </article>
         <article class="audience-cell">
-          <span class="audience-cell__code">STAGE 02 // ON SCREEN</span>
-          <h3 class="audience-cell__title">Working in CAD</h3>
+          <span class="audience-cell__code">STAGE 02 // ON YOUR LAPTOP</span>
+          <h3 class="audience-cell__title">Still in CAD</h3>
           <p class="audience-cell__copy">
-            Your mechanism, drone, prosthetic, or PCB layout already works in Fusion, SolidWorks, or KiCad, even before a single part is fabricated. Bring the laptop and walk us through it.
+            Your drone, mech, or PCB only lives in Fusion, SolidWorks, or KiCad right now. Bring the laptop, spin the model, and talk shop.
           </p>
         </article>
         <article class="audience-cell">
-          <span class="audience-cell__code">STAGE 03 // ON THE BENCH</span>
-          <h3 class="audience-cell__title">Live Hardware &amp; Code</h3>
+          <span class="audience-cell__code">STAGE 03 // ON THE TABLE</span>
+          <h3 class="audience-cell__title">Hardware &amp; Code</h3>
           <p class="audience-cell__copy">
-            You soldered the board, trained the edge model, or shipped the tool—bring it from your school lab, college club, or bedroom desk and let curious peers stress-test it.
+            Soldered boards, half-wired bots, or shipped software. Drag it straight off your bedroom desk or lab bench and plug it in.
           </p>
         </article>
       </div>
@@ -416,10 +417,13 @@
 
       <div class="reg-luma">
         <p class="reg-luma__copy">
-          One free registration for everyone—whether you’re bringing a live build, a CAD prototype, a pre-revenue idea, or coming to explore and meet builders across Delhi NCR.
+          Two free registration tracks—register as an Exhibitor if you’re bringing an idea, CAD model, or live build, or as a Visitor to explore the floor and meet builders across Delhi NCR.
         </p>
         <div class="reg-luma__foot">
-          <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-solid" data-reg-link>REGISTER FREE (₹0) →</a>
+          <div class="reg-luma__actions">
+            <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-solid" data-reg-link="exhibitor">EXHIBITOR REGISTRATION (FREE) →</a>
+            <a href="https://luma.com/vtkz9m4q" target="_blank" rel="noopener" class="btn-outline" data-reg-link="visitor">VISITOR REGISTRATION (FREE) →</a>
+          </div>
           <span class="reg-luma__meta">SUN, 24 JAN 2027 · 10:30 AM – 05:30 PM IST · DELHI NCR</span>
         </div>
       </div>
@@ -487,14 +491,17 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
         <span>CONVIVAL 2027</span><span class="marquee__stroke">DELHI NCR</span>
-        <span>MAKING INNOVATION ACCESSIBLE TO ALL</span><span class="marquee__stroke">IDEAS · CAD · BUILDS</span>
-        <span>24 JAN 2027</span><span class="marquee__stroke">FREE ENTRY</span>
-        <span>PRAXIS VENTURES</span><span class="marquee__stroke">ALL STAGES WELCOME</span>
+        <span>IDEAS · CAD · BUILDS</span><span class="marquee__stroke">24 JAN 2027</span>
+        <span>FREE ENTRY</span>
       </div>
     </div>
 
     <div class="foot__grid">
       <div class="foot__tagline">
+        <div class="foot__logo">
+          <img src="assets/convival_logo.png" alt="Convival logo" width="28" height="28" />
+          <span>CONVIVAL 2027</span>
+        </div>
         <p><strong>Making innovation accessible to all.</strong> Ideas, CAD, and live builds—building the room Delhi NCR’s creators have been missing.</p>
         <p class="foot__note">Venue &amp; guest FRC team to be declared shortly.</p>
       </div>

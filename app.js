@@ -47,11 +47,16 @@
     }
   }
 
-  if (cfg.registrationUrl) {
-    document.querySelectorAll("[data-reg-link]").forEach((el) => {
-      el.href = cfg.registrationUrl;
-    });
-  }
+  document.querySelectorAll("[data-reg-link]").forEach((el) => {
+    const kind = el.getAttribute("data-reg-link");
+    const url =
+      kind === "exhibitor"
+        ? cfg.exhibitorRegistrationUrl || cfg.registrationUrl
+        : kind === "visitor"
+        ? cfg.visitorRegistrationUrl || cfg.registrationUrl
+        : cfg.registrationUrl;
+    if (url) el.href = url;
+  });
 
   /* --------------------------------------------------------------------------
      2. KINETIC SCRAMBLE & POLARITY SWITCHER
